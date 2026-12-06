@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 960 960">
+<style type="text/css">
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap');
+  .sans { font-family: "Inter", "Inter Variable", "Segoe UI", sans-serif; }
+  .disp { font-family: "Space Grotesk", "Inter", sans-serif; font-variant-numeric: tabular-nums; }
+  .mono { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-variant-numeric: tabular-nums; }
+</style>
+
+<defs>
+  <filter id="softBlur18" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="16"/>
+  </filter>
+
+  <!-- WINNER BAR PALETTE: 3 rich vibrant arc shades (#06C4DF/#30EFFA vibrant cyan -> #1591AC cerulean mid -> #0A506B deep ocean) -->
+  <linearGradient id="bannerWinner" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#06C4DF"/>
+    <stop offset="24%" stop-color="#30EFFA"/>
+    <stop offset="56%" stop-color="#1591AC"/>
+    <stop offset="82%" stop-color="#0D6D8C"/>
+    <stop offset="100%" stop-color="#0A506B"/>
+  </linearGradient>
+
+  <!-- Standard non-winner cobalt / azure / slate series -->
+  <linearGradient id="blueHero" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#60A5FA"/>
+    <stop offset="38%" stop-color="#2563EB"/>
+    <stop offset="100%" stop-color="#1E3A8A"/>
+  </linearGradient>
+  <linearGradient id="blueMid" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#93C5FD"/>
+    <stop offset="55%" stop-color="#3B82F6"/>
+    <stop offset="100%" stop-color="#1D4ED8"/>
+  </linearGradient>
+  <linearGradient id="blueSoft" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#BFDBFE"/>
+    <stop offset="55%" stop-color="#93C5FD"/>
+    <stop offset="100%" stop-color="#60A5FA"/>
+  </linearGradient>
+  <linearGradient id="slateBar" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#64748B"/>
+    <stop offset="100%" stop-color="#334155"/>
+  </linearGradient>
+
+  <!-- MATCHING LIGHT GREEN RANGE FOR TOKEN / KPI BOXES -->
+  <linearGradient id="greenSoft" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#D1FAE5"/>
+    <stop offset="55%" stop-color="#A7F3D0"/>
+    <stop offset="100%" stop-color="#6EE7B7"/>
+  </linearGradient>
+
+  <!-- LOCKED halftone & ordered dither in-between patterns -->
+  <pattern id="halftoneLight" width="8" height="8" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.25" fill="#FFFFFF" fill-opacity="0.22"/>
+    <circle cx="6" cy="6" r="0.95" fill="#EFFDFD" fill-opacity="0.22"/>
+  </pattern>
+  <pattern id="halftoneBlue" width="7" height="7" patternUnits="userSpaceOnUse">
+    <circle cx="3.5" cy="3.5" r="1.15" fill="#08304C" fill-opacity="0.14"/>
+  </pattern>
+  <pattern id="halftoneGreen" width="7" height="7" patternUnits="userSpaceOnUse">
+    <circle cx="3.5" cy="3.5" r="1.1" fill="#065F46" fill-opacity="0.12"/>
+  </pattern>
+
+  <pattern id="ditherLight" width="6" height="6" patternUnits="userSpaceOnUse" shape-rendering="crispEdges">
+    <rect x="0" y="0" width="2" height="2" fill="#FFFFFF" fill-opacity="0.24"/>
+    <rect x="3" y="3" width="2" height="2" fill="#FFFFFF" fill-opacity="0.18"/>
+    <rect x="0" y="3" width="1.5" height="1.5" fill="#9EF8F8" fill-opacity="0.20"/>
+  </pattern>
+  <pattern id="ditherMid" width="4" height="4" patternUnits="userSpaceOnUse" shape-rendering="crispEdges">
+    <rect x="0" y="0" width="2" height="2" fill="#1E3A8A" fill-opacity="0.14"/>
+    <rect x="2" y="2" width="2" height="2" fill="#2563EB" fill-opacity="0.10"/>
+  </pattern>
+  <pattern id="ditherGreen" width="4" height="4" patternUnits="userSpaceOnUse" shape-rendering="crispEdges">
+    <rect x="0" y="0" width="2" height="2" fill="#047857" fill-opacity="0.11"/>
+    <rect x="2" y="2" width="2" height="2" fill="#ECFDF5" fill-opacity="0.24"/>
+  </pattern>
+  <pattern id="ditherDense" width="4" height="4" patternUnits="userSpaceOnUse" shape-rendering="crispEdges">
+    <rect x="0" y="0" width="2" height="2" fill="#EFFDFD" fill-opacity="0.28"/>
+    <rect x="2" y="2" width="2" height="2" fill="#08304C" fill-opacity="0.24"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="960" height="960" fill="#FFFFFF"/><text x="44" y="54" class="sans" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#13718B">FREE GOOGLE COLAB TESLA T4 (14,912 MIB) · LLAMA.CPP B12774</text><text x="44" y="87" class="disp" font-size="32" font-weight="700" letter-spacing="-0.8" fill="#0F172A">132.06 tok/s on Qwen3.5-9B</text><text x="44" y="124" class="disp" font-size="32" font-weight="700" letter-spacing="-0.8" fill="#0F172A">Baked Q4_K_M + DFlash</text><text x="44" y="147" class="sans" font-size="14.5" font-weight="400" fill="#475569">Constant 84px bar width &amp; 64px gaps (-ngl 99 -fa on). Block=16 ranged 119.34–142.61 tok/s.</text>
+    <clipPath id="v3_kpi">
+      <rect x="688.0" y="44.0" width="228.0" height="78.0"/>
+    </clipPath>
+    <g clip-path="url(#v3_kpi)">
+      <rect x="688.0" y="44.0" width="228.0" height="78.0" fill="url(#greenSoft)"/>
+      <ellipse cx="745.0" cy="61.2" rx="109.4" ry="35.1" fill="#ECFDF5" fill-opacity="0.55" filter="url(#softBlur18)"/>
+      <ellipse cx="865.8" cy="104.8" rx="102.6" ry="32.8" fill="#10B981" fill-opacity="0.26" filter="url(#softBlur18)"/>
+      <rect x="688.0" y="44.0" width="228.0" height="45.2" fill="url(#halftoneGreen)"/>
+      <rect x="688.0" y="72.1" width="228.0" height="49.9" fill="url(#ditherGreen)"/>
+    </g>
+    <rect x="688.0" y="44.0" width="228.0" height="78.0" fill="none" stroke="#34D399" stroke-width="1"/>
+    <text x="898" y="85" text-anchor="end" class="disp" font-size="32" font-weight="700" letter-spacing="-0.8" fill="#064E3B">132.06<tspan font-size="17" font-weight="600" fill="#065F46" dx="5">tok/s</tspan></text><text x="898" y="106" text-anchor="end" class="mono" font-size="11.5" font-weight="600" fill="#065F46">7,833 MiB used</text><line x1="44" y1="171" x2="916" y2="171" stroke="#E2E8F0" stroke-width="1"/><line x1="44" y1="902" x2="916" y2="902" stroke="#E2E8F0" stroke-width="1"/><text x="44" y="926" class="sans" font-size="12" font-weight="500" fill="#64748B">Measured end-to-end on Colab Tesla T4 · runtime --lora: 24.15 vs DFlash b=16: 132.06 t/s</text><rect x="770.4" y="908" width="145.6" height="25" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/><text x="843.2" y="925" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#1E293B">prod/chat_cli.py</text><rect x="44" y="187" width="872" height="587" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/><rect x="126" y="211" width="768" height="489" fill="#FFFFFF"/><line x1="126" y1="700.0" x2="894" y2="700.0" stroke="#94A3B8" stroke-width="1.5"/><text x="114" y="704.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#64748B">0</text><line x1="126" y1="618.5" x2="894" y2="618.5" stroke="#E2E8F0" stroke-width="1"/><text x="114" y="623.0" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#64748B">25</text><line x1="126" y1="537.0" x2="894" y2="537.0" stroke="#E2E8F0" stroke-width="1"/><text x="114" y="541.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#64748B">50</text><line x1="126" y1="455.5" x2="894" y2="455.5" stroke="#E2E8F0" stroke-width="1"/><text x="114" y="460.0" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#64748B">75</text><line x1="126" y1="374.0" x2="894" y2="374.0" stroke="#E2E8F0" stroke-width="1"/><text x="114" y="378.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#64748B">100</text><line x1="126" y1="292.5" x2="894" y2="292.5" stroke="#E2E8F0" stroke-width="1"/><text x="114" y="297.0" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#64748B">125</text><line x1="126" y1="211.0" x2="894" y2="211.0" stroke="#E2E8F0" stroke-width="1"/><text x="114" y="215.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#64748B">150</text><line x1="126" y1="211" x2="126" y2="700" stroke="#CBD5E1" stroke-width="1"/><text x="72" y="455.5" transform="rotate(-90 72 455.5)" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#334155" letter-spacing="0.5">GENERATION SPEED (TOK/S)</text>
+    <clipPath id="v3_b0">
+      <path d="M 172.0,700.0 L 172.0,628.3 Q 172.0,621.3 179.0,621.3 L 249.0,621.3 Q 256.0,621.3 256.0,628.3 L 256.0,700.0 Z"/>
+    </clipPath>
+    <g clip-path="url(#v3_b0)">
+      <rect x="172.0" y="621.3" width="84.0" height="78.7" fill="url(#slateBar)"/>
+      <ellipse cx="195.5" cy="633.9" rx="71.4" ry="27.6" fill="#94A3B8" fill-opacity="0.48" filter="url(#softBlur18)"/>
+      <ellipse cx="234.2" cy="679.5" rx="63.0" ry="23.6" fill="#1E293B" fill-opacity="0.45" filter="url(#softBlur18)"/>
+      <rect x="172.0" y="621.3" width="84.0" height="40.9" fill="url(#halftoneLight)"/>
+      <rect x="172.0" y="648.8" width="84.0" height="33.1" fill="url(#ditherLight)"/>
+      <path d="M 172.0,700.0 L 172.0,628.3 Q 172.0,621.3 179.0,621.3 L 249.0,621.3 Q 256.0,621.3 256.0,628.3 L 256.0,700.0 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/>
+    </g>
+    <text x="214.0" y="611.3" text-anchor="middle" class="disp" font-size="18.5" font-weight="700" fill="#0F172A">24.15</text><text x="214.0" y="722" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#0F172A">Runtime --lora</text><text x="214.0" y="739" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#475569">r=96 unbaked</text><text x="214.0" y="755" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#64748B">1.11 t/s pp</text>
+    <clipPath id="v3_b1">
+      <path d="M 320.0,700.0 L 320.0,615.8 Q 320.0,608.8 327.0,608.8 L 397.0,608.8 Q 404.0,608.8 404.0,615.8 L 404.0,700.0 Z"/>
+    </clipPath>
+    <g clip-path="url(#v3_b1)">
+      <rect x="320.0" y="608.8" width="84.0" height="91.2" fill="url(#blueSoft)"/>
+      <ellipse cx="343.5" cy="623.4" rx="71.4" ry="31.9" fill="#93C5FD" fill-opacity="0.48" filter="url(#softBlur18)"/>
+      <ellipse cx="382.2" cy="676.3" rx="63.0" ry="27.4" fill="#3B82F6" fill-opacity="0.45" filter="url(#softBlur18)"/>
+      <rect x="320.0" y="608.8" width="84.0" height="47.4" fill="url(#halftoneBlue)"/>
+      <rect x="320.0" y="640.7" width="84.0" height="38.3" fill="url(#ditherMid)"/>
+      <path d="M 320.0,700.0 L 320.0,615.8 Q 320.0,608.8 327.0,608.8 L 397.0,608.8 Q 404.0,608.8 404.0,615.8 L 404.0,700.0 Z" fill="none" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1"/>
+    </g>
+    <text x="362.0" y="598.8" text-anchor="middle" class="disp" font-size="18.5" font-weight="700" fill="#0F172A">27.98</text><text x="362.0" y="722" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#0F172A">Baked Q4_K_M</text><text x="362.0" y="739" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#475569">baseline</text><text x="362.0" y="755" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#64748B">up to 30.3 t/s</text>
+    <clipPath id="v3_b2">
+      <path d="M 468.0,700.0 L 468.0,570.8 Q 468.0,563.8 475.0,563.8 L 545.0,563.8 Q 552.0,563.8 552.0,570.8 L 552.0,700.0 Z"/>
+    </clipPath>
+    <g clip-path="url(#v3_b2)">
+      <rect x="468.0" y="563.8" width="84.0" height="136.2" fill="url(#blueMid)"/>
+      <ellipse cx="491.5" cy="585.6" rx="71.4" ry="47.7" fill="#93C5FD" fill-opacity="0.48" filter="url(#softBlur18)"/>
+      <ellipse cx="530.2" cy="664.6" rx="63.0" ry="40.9" fill="#1D4ED8" fill-opacity="0.45" filter="url(#softBlur18)"/>
+      <rect x="468.0" y="563.8" width="84.0" height="70.8" fill="url(#halftoneLight)"/>
+      <rect x="468.0" y="611.4" width="84.0" height="57.2" fill="url(#ditherLight)"/>
+      <path d="M 468.0,700.0 L 468.0,570.8 Q 468.0,563.8 475.0,563.8 L 545.0,563.8 Q 552.0,563.8 552.0,570.8 L 552.0,700.0 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/>
+    </g>
+    <text x="510.0" y="553.8" text-anchor="middle" class="disp" font-size="18.5" font-weight="700" fill="#0F172A">41.79</text><text x="510.0" y="722" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#0F172A">Baked + MTP</text><text x="510.0" y="739" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#475569">native draft-mtp</text><text x="510.0" y="755" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#64748B">88.5% accept</text>
+    <clipPath id="v3_b3">
+      <path d="M 616.0,700.0 L 616.0,358.9 Q 616.0,351.9 623.0,351.9 L 693.0,351.9 Q 700.0,351.9 700.0,358.9 L 700.0,700.0 Z"/>
+    </clipPath>
+    <g clip-path="url(#v3_b3)">
+      <rect x="616.0" y="351.9" width="84.0" height="348.1" fill="url(#blueHero)"/>
+      <ellipse cx="639.5" cy="407.6" rx="71.4" ry="121.8" fill="#93C5FD" fill-opacity="0.48" filter="url(#softBlur18)"/>
+      <ellipse cx="678.2" cy="609.5" rx="63.0" ry="104.4" fill="#1D4ED8" fill-opacity="0.45" filter="url(#softBlur18)"/>
+      <rect x="616.0" y="351.9" width="84.0" height="181.0" fill="url(#halftoneLight)"/>
+      <rect x="616.0" y="473.7" width="84.0" height="146.2" fill="url(#ditherLight)"/>
+      <path d="M 616.0,700.0 L 616.0,358.9 Q 616.0,351.9 623.0,351.9 L 693.0,351.9 Q 700.0,351.9 700.0,358.9 L 700.0,700.0 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/>
+    </g>
+    <text x="658.0" y="341.9" text-anchor="middle" class="disp" font-size="18.5" font-weight="700" fill="#0F172A">106.78</text><text x="658.0" y="722" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#0F172A">Baked + DFlash</text><text x="658.0" y="739" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#475569">block=8</text><text x="658.0" y="755" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#64748B">74.6% accept</text>
+    <clipPath id="v3_b4">
+      <path d="M 764.0,700.0 L 764.0,276.5 Q 764.0,269.5 771.0,269.5 L 841.0,269.5 Q 848.0,269.5 848.0,276.5 L 848.0,700.0 Z"/>
+    </clipPath>
+    <g clip-path="url(#v3_b4)">
+      <rect x="764.0" y="269.5" width="84.0" height="430.5" fill="url(#bannerWinner)"/>
+      <ellipse cx="787.5" cy="390.0" rx="71.4" ry="150.7" fill="#30EFFA" fill-opacity="0.48" filter="url(#softBlur18)"/>
+      <ellipse cx="826.2" cy="588.1" rx="63.0" ry="129.2" fill="#0A506B" fill-opacity="0.45" filter="url(#softBlur18)"/>
+      <rect x="764.0" y="269.5" width="84.0" height="223.9" fill="url(#halftoneLight)"/>
+      <rect x="764.0" y="420.2" width="84.0" height="180.8" fill="url(#ditherLight)"/>
+      <path d="M 764.0,700.0 L 764.0,276.5 Q 764.0,269.5 771.0,269.5 L 841.0,269.5 Q 848.0,269.5 848.0,276.5 L 848.0,700.0 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/>
+    </g>
+    <text x="806.0" y="259.5" text-anchor="middle" class="disp" font-size="18.5" font-weight="700" fill="#0A506B">132.06</text><text x="806.0" y="722" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#0A506B">Baked + DFlash</text><text x="806.0" y="739" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#475569">block=16 · best</text><text x="806.0" y="755" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#13718B">7,833 MiB VRAM</text>
+    <clipPath id="v3_speedbox">
+      <rect x="146.0" y="225.0" width="306.0" height="56.0"/>
+    </clipPath>
+    <g clip-path="url(#v3_speedbox)">
+      <rect x="146.0" y="225.0" width="306.0" height="56.0" fill="url(#greenSoft)"/>
+      <ellipse cx="222.5" cy="237.3" rx="146.9" ry="25.2" fill="#ECFDF5" fill-opacity="0.55" filter="url(#softBlur18)"/>
+      <ellipse cx="384.7" cy="268.7" rx="137.7" ry="23.5" fill="#10B981" fill-opacity="0.26" filter="url(#softBlur18)"/>
+      <rect x="146.0" y="225.0" width="306.0" height="32.5" fill="url(#halftoneGreen)"/>
+      <rect x="146.0" y="245.2" width="306.0" height="35.8" fill="url(#ditherGreen)"/>
+    </g>
+    <rect x="146.0" y="225.0" width="306.0" height="56.0" fill="none" stroke="#34D399" stroke-width="1"/>
+    <text x="162" y="245" class="sans" font-size="10.5" font-weight="700" fill="#065F46" letter-spacing="0.9">VERIFIED T4 SPEEDUP (1:1 SQUARE)</text><text x="162" y="267" class="disp" font-size="16.5" font-weight="700" fill="#064E3B">4.4× vs baked · 5.5× vs --lora</text><rect x="44" y="790" width="281" height="98" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/><text x="58" y="814" class="sans" font-size="10.5" font-weight="800" letter-spacing="0.8" fill="#13718B">1. BAKE LORA OFFLINE</text><text x="58" y="834" class="sans" font-size="12.5" font-weight="400" fill="#334155">llama-export-lora fuses 128</text><text x="58" y="852" class="sans" font-size="12.5" font-weight="400" fill="#334155">tensors (r=96), removing runtime</text><text x="58" y="870" class="sans" font-size="12.5" font-weight="400" fill="#334155">adapter GEMMs.</text><rect x="339" y="790" width="281" height="98" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/><text x="353" y="814" class="sans" font-size="10.5" font-weight="800" letter-spacing="0.8" fill="#13718B">2. DFLASH BLOCK DRAFTING</text><text x="353" y="834" class="sans" font-size="12.5" font-weight="400" fill="#334155">--target-model-dir aligns vocab on</text><text x="353" y="852" class="sans" font-size="12.5" font-weight="400" fill="#334155">720 MiB 6-layer block drafter.</text><rect x="634" y="790" width="281" height="98" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/><text x="648" y="814" class="sans" font-size="10.5" font-weight="800" letter-spacing="0.8" fill="#13718B">3. RTX 2050 4 GB LIMIT</text><text x="648" y="834" class="sans" font-size="12.5" font-weight="400" fill="#334155">Dense 9.2B overflows 3,808 MiB</text><text x="648" y="852" class="sans" font-size="12.5" font-weight="400" fill="#334155">VRAM onto CPU RAM; T4 + colab ssh</text><text x="648" y="870" class="sans" font-size="12.5" font-weight="400" fill="#334155">wins.</text></svg>

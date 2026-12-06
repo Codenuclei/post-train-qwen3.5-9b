@@ -1,0 +1,357 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1516" height="920" viewBox="0 0 1516 920">
+<style type="text/css">
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap');
+  .sans { font-family: "Inter", "Inter Variable", "Segoe UI", sans-serif; }
+  .disp { font-family: "Space Grotesk", "Inter", sans-serif; font-variant-numeric: tabular-nums; }
+  .mono { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-variant-numeric: tabular-nums; }
+</style>
+
+<defs>
+  <filter id="softBlur18" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="16"/>
+  </filter>
+
+  <!-- WINNER BAR PALETTE: 3 rich vibrant arc shades (#06C4DF/#30EFFA vibrant cyan -> #1591AC cerulean mid -> #0A506B deep ocean) -->
+  <linearGradient id="bannerWinner" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#06C4DF"/>
+    <stop offset="24%" stop-color="#30EFFA"/>
+    <stop offset="56%" stop-color="#1591AC"/>
+    <stop offset="82%" stop-color="#0D6D8C"/>
+    <stop offset="100%" stop-color="#0A506B"/>
+  </linearGradient>
+
+  <!-- Standard non-winner cobalt / azure / slate series -->
+  <linearGradient id="blueHero" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#60A5FA"/>
+    <stop offset="38%" stop-color="#2563EB"/>
+    <stop offset="100%" stop-color="#1E3A8A"/>
+  </linearGradient>
+  <linearGradient id="blueMid" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#93C5FD"/>
+    <stop offset="55%" stop-color="#3B82F6"/>
+    <stop offset="100%" stop-color="#1D4ED8"/>
+  </linearGradient>
+  <linearGradient id="blueSoft" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#BFDBFE"/>
+    <stop offset="55%" stop-color="#93C5FD"/>
+    <stop offset="100%" stop-color="#60A5FA"/>
+  </linearGradient>
+  <linearGradient id="slateBar" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#64748B"/>
+    <stop offset="100%" stop-color="#334155"/>
+  </linearGradient>
+
+  <!-- MATCHING LIGHT GREEN RANGE FOR TOKEN / KPI BOXES -->
+  <linearGradient id="greenSoft" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#D1FAE5"/>
+    <stop offset="55%" stop-color="#A7F3D0"/>
+    <stop offset="100%" stop-color="#6EE7B7"/>
+  </linearGradient>
+
+  <!-- LOCKED halftone & ordered dither in-between patterns -->
+  <pattern id="halftoneLight" width="8" height="8" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.25" fill="#FFFFFF" fill-opacity="0.22"/>
+    <circle cx="6" cy="6" r="0.95" fill="#EFFDFD" fill-opacity="0.22"/>
+  </pattern>
+  <pattern id="halftoneBlue" width="7" height="7" patternUnits="userSpaceOnUse">
+    <circle cx="3.5" cy="3.5" r="1.15" fill="#08304C" fill-opacity="0.14"/>
+  </pattern>
+  <pattern id="halftoneGreen" width="7" height="7" patternUnits="userSpaceOnUse">
+    <circle cx="3.5" cy="3.5" r="1.1" fill="#065F46" fill-opacity="0.12"/>
+  </pattern>
+
+  <pattern id="ditherLight" width="6" height="6" patternUnits="userSpaceOnUse" shape-rendering="crispEdges">
+    <rect x="0" y="0" width="2" height="2" fill="#FFFFFF" fill-opacity="0.24"/>
+    <rect x="3" y="3" width="2" height="2" fill="#FFFFFF" fill-opacity="0.18"/>
+    <rect x="0" y="3" width="1.5" height="1.5" fill="#9EF8F8" fill-opacity="0.20"/>
+  </pattern>
+  <pattern id="ditherMid" width="4" height="4" patternUnits="userSpaceOnUse" shape-rendering="crispEdges">
+    <rect x="0" y="0" width="2" height="2" fill="#1E3A8A" fill-opacity="0.14"/>
+    <rect x="2" y="2" width="2" height="2" fill="#2563EB" fill-opacity="0.10"/>
+  </pattern>
+  <pattern id="ditherGreen" width="4" height="4" patternUnits="userSpaceOnUse" shape-rendering="crispEdges">
+    <rect x="0" y="0" width="2" height="2" fill="#047857" fill-opacity="0.11"/>
+    <rect x="2" y="2" width="2" height="2" fill="#ECFDF5" fill-opacity="0.24"/>
+  </pattern>
+  <pattern id="ditherDense" width="4" height="4" patternUnits="userSpaceOnUse" shape-rendering="crispEdges">
+    <rect x="0" y="0" width="2" height="2" fill="#EFFDFD" fill-opacity="0.28"/>
+    <rect x="2" y="2" width="2" height="2" fill="#08304C" fill-opacity="0.24"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="1516" height="920" fill="#FFFFFF"/><text x="44" y="54" class="sans" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#13718B">STAGE 3 WEIGHT-SPACE PROGRAMMING · DISJOINT VAL_HILLCLIMB</text><text x="44" y="87" class="disp" font-size="32" font-weight="700" letter-spacing="-0.8" fill="#0F172A">Orthogonal TIES lifts merge accuracy +25.0 pts with zero GPU steps</text><text x="44" y="110" class="sans" font-size="14.5" font-weight="400" fill="#475569">Uniform 64px group-gap sweep combining math_sapo (70 steps) and logic_sapo (16 steps) on top of sft_merged (157 steps).</text>
+    <clipPath id="v2_kpi">
+      <rect x="1226.0" y="44.0" width="246.0" height="78.0"/>
+    </clipPath>
+    <g clip-path="url(#v2_kpi)">
+      <rect x="1226.0" y="44.0" width="246.0" height="78.0" fill="url(#greenSoft)"/>
+      <ellipse cx="1287.5" cy="61.2" rx="118.1" ry="35.1" fill="#ECFDF5" fill-opacity="0.55" filter="url(#softBlur18)"/>
+      <ellipse cx="1417.9" cy="104.8" rx="110.7" ry="32.8" fill="#10B981" fill-opacity="0.26" filter="url(#softBlur18)"/>
+      <rect x="1226.0" y="44.0" width="246.0" height="45.2" fill="url(#halftoneGreen)"/>
+      <rect x="1226.0" y="72.1" width="246.0" height="49.9" fill="url(#ditherGreen)"/>
+    </g>
+    <rect x="1226.0" y="44.0" width="246.0" height="78.0" fill="none" stroke="#34D399" stroke-width="1"/>
+    <text x="1454" y="85" text-anchor="end" class="disp" font-size="32" font-weight="700" letter-spacing="-0.8" fill="#064E3B">66.67<tspan font-size="17" font-weight="600" fill="#065F46" dx="5">%</tspan></text><text x="1454" y="106" text-anchor="end" class="mono" font-size="11.5" font-weight="600" fill="#065F46">vs 41.67% parent baseline</text><line x1="44" y1="136" x2="1472" y2="136" stroke="#E2E8F0" stroke-width="1"/><line x1="44" y1="862" x2="1472" y2="862" stroke="#E2E8F0" stroke-width="1"/><text x="44" y="886" class="sans" font-size="12" font-weight="500" fill="#64748B">Source: scratch/hf_stage/merge_sweeps/math_logic_sapo/hill_climb_results.json &amp; kl_check_mixrl_sapo.json</text><rect x="1296.0" y="868" width="176.0" height="25" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/><text x="1384.0" y="885" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#1E293B">prod/weight_space.py</text><rect x="44" y="154" width="1428" height="576" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/><rect x="68" y="174" width="12" height="12" fill="#06C4DF" stroke="#0F172A" stroke-opacity="0.14" stroke-width="1"/><text x="88" y="184.5" class="sans" font-size="12.5" font-weight="600" fill="#334155">Winner Mean Acc (ortho_ties)</text><rect x="313.6" y="174" width="12" height="12" fill="#334155" stroke="#0F172A" stroke-opacity="0.14" stroke-width="1"/><text x="333.6" y="184.5" class="sans" font-size="12.5" font-weight="600" fill="#334155">Candidate Mean Acc</text><rect x="487.20000000000005" y="174" width="12" height="12" fill="#3B82F6" stroke="#0F172A" stroke-opacity="0.14" stroke-width="1"/><text x="507.20000000000005" y="184.5" class="sans" font-size="12.5" font-weight="600" fill="#334155">Math Acc</text><rect x="588.8000000000001" y="174" width="12" height="12" fill="#93C5FD" stroke="#0F172A" stroke-opacity="0.14" stroke-width="1"/><text x="608.8000000000001" y="184.5" class="sans" font-size="12.5" font-weight="600" fill="#334155">Logic Acc</text><line x1="697.6" y1="180" x2="715.6" y2="180" stroke="#13718B" stroke-width="2" stroke-dasharray="4 3"/><text x="722.6" y="184.5" class="sans" font-size="12.5" font-weight="600" fill="#334155">Parent mean (41.67%)</text><rect x="128" y="212" width="1324" height="448" fill="#FFFFFF"/><line x1="128" y1="660.0" x2="1452" y2="660.0" stroke="#94A3B8" stroke-width="1.5"/><text x="116" y="664.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#64748B">0%</text><line x1="128" y1="570.4" x2="1452" y2="570.4" stroke="#E2E8F0" stroke-width="1"/><text x="116" y="574.9" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#64748B">20%</text><line x1="128" y1="480.8" x2="1452" y2="480.8" stroke="#E2E8F0" stroke-width="1"/><text x="116" y="485.3" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#64748B">40%</text><line x1="128" y1="391.2" x2="1452" y2="391.2" stroke="#E2E8F0" stroke-width="1"/><text x="116" y="395.7" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#64748B">60%</text><line x1="128" y1="301.6" x2="1452" y2="301.6" stroke="#E2E8F0" stroke-width="1"/><text x="116" y="306.1" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#64748B">80%</text><line x1="128" y1="212.0" x2="1452" y2="212.0" stroke="#E2E8F0" stroke-width="1"/><text x="116" y="216.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#64748B">100%</text><line x1="128" y1="212" x2="128" y2="660" stroke="#CBD5E1" stroke-width="1"/><text x="74" y="436.0" transform="rotate(-90 74 436.0)" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#334155" letter-spacing="0.5">VALIDATION ACC (%)</text><line x1="128" y1="473.3" x2="1452" y2="473.3" stroke="#13718B" stroke-opacity="0.55" stroke-width="1.3" stroke-dasharray="5 4"/>
+    <clipPath id="v2_b0_0">
+      <path d="M 150.0,660.0 L 150.0,365.8 Q 150.0,361.3 154.5,361.3 L 177.5,361.3 Q 182.0,361.3 182.0,365.8 L 182.0,660.0 Z"/>
+    </clipPath>
+    <g clip-path="url(#v2_b0_0)">
+      <rect x="150.0" y="361.3" width="32.0" height="298.7" fill="url(#bannerWinner)"/>
+      <ellipse cx="159.0" cy="444.9" rx="27.2" ry="104.5" fill="#30EFFA" fill-opacity="0.48" filter="url(#softBlur18)"/>
+      <ellipse cx="173.7" cy="582.3" rx="24.0" ry="89.6" fill="#0A506B" fill-opacity="0.45" filter="url(#softBlur18)"/>
+      <rect x="150.0" y="361.3" width="32.0" height="155.3" fill="url(#halftoneLight)"/>
+      <rect x="150.0" y="465.9" width="32.0" height="125.4" fill="url(#ditherLight)"/>
+      <path d="M 150.0,660.0 L 150.0,365.8 Q 150.0,361.3 154.5,361.3 L 177.5,361.3 Q 182.0,361.3 182.0,365.8 L 182.0,660.0 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/>
+    </g>
+    <text x="166.0" y="354.3" text-anchor="middle" class="disp" font-size="12" font-weight="700" fill="#0A506B">66.7</text>
+    <clipPath id="v2_b0_1">
+      <path d="M 186.0,660.0 L 186.0,440.5 Q 186.0,436.0 190.5,436.0 L 213.5,436.0 Q 218.0,436.0 218.0,440.5 L 218.0,660.0 Z"/>
+    </clipPath>
+    <g clip-path="url(#v2_b0_1)">
+      <rect x="186.0" y="436.0" width="32.0" height="224.0" fill="url(#blueMid)"/>
+      <ellipse cx="195.0" cy="471.8" rx="27.2" ry="78.4" fill="#93C5FD" fill-opacity="0.48" filter="url(#softBlur18)"/>
+      <ellipse cx="209.7" cy="601.8" rx="24.0" ry="67.2" fill="#1D4ED8" fill-opacity="0.45" filter="url(#softBlur18)"/>
+      <rect x="186.0" y="436.0" width="32.0" height="116.5" fill="url(#halftoneLight)"/>
+      <rect x="186.0" y="514.4" width="32.0" height="94.1" fill="url(#ditherLight)"/>
+      <path d="M 186.0,660.0 L 186.0,440.5 Q 186.0,436.0 190.5,436.0 L 213.5,436.0 Q 218.0,436.0 218.0,440.5 L 218.0,660.0 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/>
+    </g>
+    <text x="202.0" y="429.0" text-anchor="middle" class="disp" font-size="12" font-weight="600" fill="#1D4ED8">50.0</text>
+    <clipPath id="v2_b0_2">
+      <path d="M 222.0,660.0 L 222.0,291.2 Q 222.0,286.7 226.5,286.7 L 249.5,286.7 Q 254.0,286.7 254.0,291.2 L 254.0,660.0 Z"/>
+    </clipPath>
+    <g clip-path="url(#v2_b0_2)">
+      <rect x="222.0" y="286.7" width="32.0" height="373.3" fill="url(#blueSoft)"/>
+      <ellipse cx="231.0" cy="346.4" rx="27.2" ry="130.7" fill="#93C5FD" fill-opacity="0.48" filter="url(#softBlur18)"/>
+      <ellipse cx="245.7" cy="562.9" rx="24.0" ry="112.0" fill="#3B82F6" fill-opacity="0.45" filter="url(#softBlur18)"/>
+      <rect x="222.0" y="286.7" width="32.0" height="194.1" fill="url(#halftoneBlue)"/>
+      <rect x="222.0" y="417.3" width="32.0" height="156.8" fill="url(#ditherMid)"/>
+      <path d="M 222.0,660.0 L 222.0,291.2 Q 222.0,286.7 226.5,286.7 L 249.5,286.7 Q 254.0,286.7 254.0,291.2 L 254.0,660.0 Z" fill="none" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1"/>
+    </g>
+    <text x="238.0" y="279.7" text-anchor="middle" class="disp" font-size="12" font-weight="600" fill="#475569">83.3</text><text x="166.0" y="337.3" text-anchor="middle" class="disp" font-size="11.5" font-weight="700" fill="#13718B">+25.0 pts</text><text x="202.0" y="683" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#0A506B">ortho_ties</text><text x="202.0" y="701" text-anchor="middle" class="sans" font-size="11" font-weight="500" fill="#13718B">d=0.6 · winner</text>
+    <clipPath id="v2_b1_0">
+      <path d="M 318.0,660.0 L 318.0,403.2 Q 318.0,398.7 322.5,398.7 L 345.5,398.7 Q 350.0,398.7 350.0,403.2 L 350.0,660.0 Z"/>
+    </clipPath>
+    <g clip-path="url(#v2_b1_0)">
+      <rect x="318.0" y="398.7" width="32.0" height="261.3" fill="url(#slateBar)"/>
+      <ellipse cx="327.0" cy="440.5" rx="27.2" ry="91.5" fill="#94A3B8" fill-opacity="0.48" filter="url(#softBlur18)"/>
+      <ellipse cx="341.7" cy="592.1" rx="24.0" ry="78.4" fill="#1E293B" fill-opacity="0.45" filter="url(#softBlur18)"/>
+      <rect x="318.0" y="398.7" width="32.0" height="135.9" fill="url(#halftoneLight)"/>
+      <rect x="318.0" y="490.1" width="32.0" height="109.8" fill="url(#ditherLight)"/>
+      <path d="M 318.0,660.0 L 318.0,403.2 Q 318.0,398.7 322.5,398.7 L 345.5,398.7 Q 350.0,398.7 350.0,403.2 L 350.0,660.0 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/>
+    </g>
+    <text x="334.0" y="391.7" text-anchor="middle" class="disp" font-size="12" font-weight="700" fill="#0F172A">58.3</text>
+    <clipPath id="v2_b1_1">
+      <path d="M 354.0,660.0 L 354.0,515.2 Q 354.0,510.7 358.5,510.7 L 381.5,510.7 Q 386.0,510.7 386.0,515.2 L 386.0,660.0 Z"/>
+    </clipPath>
+    <g clip-path="url(#v2_b1_1)">
+      <rect x="354.0" y="510.7" width="32.0" height="149.3" fill="url(#blueMid)"/>
+      <ellipse cx="363.0" cy="534.6" rx="27.2" ry="52.3" fill="#93C5FD" fill-opacity="0.48" filter="url(#softBlur18)"/>
+      <ellipse cx="377.7" cy="621.2" rx="24.0" ry="44.8" fill="#1D4ED8" fill-opacity="0.45" filter="url(#softBlur18)"/>
+      <rect x="354.0" y="510.7" width="32.0" height="77.6" fill="url(#halftoneLight)"/>
+      <rect x="354.0" y="562.9" width="32.0" height="62.7" fill="url(#ditherLight)"/>
+      <path d="M 354.0,660.0 L 354.0,515.2 Q 354.0,510.7 358.5,510.7 L 381.5,510.7 Q 386.0,510.7 386.0,515.2 L 386.0,660.0 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/>
+    </g>
+    <text x="370.0" y="503.7" text-anchor="middle" class="disp" font-size="12" font-weight="600" fill="#1D4ED8">33.3</text>
+    <clipPath id="v2_b1_2">
+      <path d="M 390.0,660.0 L 390.0,291.2 Q 390.0,286.7 394.5,286.7 L 417.5,286.7 Q 422.0,286.7 422.0,291.2 L 422.0,660.0 Z"/>
+    </clipPath>
+    <g clip-path="url(#v2_b1_2)">
+      <rect x="390.0" y="286.7" width="32.0" height="373.3" fill="url(#blueSoft)"/>
+      <ellipse cx="399.0" cy="346.4" rx="27.2" ry="130.7" fill="#93C5FD" fill-opacity="0.48" filter="url(#softBlur18)"/>
+      <ellipse cx="413.7" cy="562.9" rx="24.0" ry="112.0" fill="#3B82F6" fill-opacity="0.45" filter="url(#softBlur18)"/>
+      <rect x="390.0" y="286.7" width="32.0" height="194.1" fill="url(#halftoneBlue)"/>
+      <rect x="390.0" y="417.3" width="32.0" height="156.8" fill="url(#ditherMid)"/>
+      <path d="M 390.0,660.0 L 390.0,291.2 Q 390.0,286.7 394.5,286.7 L 417.5,286.7 Q 422.0,286.7 422.0,291.2 L 422.0,660.0 Z" fill="none" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1"/>
+    </g>
+    <text x="406.0" y="279.7" text-anchor="middle" class="disp" font-size="12" font-weight="600" fill="#475569">83.3</text><text x="370.0" y="683" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#0F172A">ties</text><text x="370.0" y="701" text-anchor="middle" class="sans" font-size="11" font-weight="500" fill="#64748B">d=0.6</text>
+    <clipPath id="v2_b2_0">
+      <path d="M 486.0,660.0 L 486.0,440.5 Q 486.0,436.0 490.5,436.0 L 513.5,436.0 Q 518.0,436.0 518.0,440.5 L 518.0,660.0 Z"/>
+    </clipPath>
+    <g clip-path="url(#v2_b2_0)">
+      <rect x="486.0" y="436.0" width="32.0" height="224.0" fill="url(#slateBar)"/>
+      <ellipse cx="495.0" cy="471.8" rx="27.2" ry="78.4" fill="#94A3B8" fill-opacity="0.48" filter="url(#softBlur18)"/>
+      <ellipse cx="509.7" cy="601.8" rx="24.0" ry="67.2" fill="#1E293B" fill-opacity="0.45" filter="url(#softBlur18)"/>
+      <rect x="486.0" y="436.0" width="32.0" height="116.5" fill="url(#halftoneLight)"/>
+      <rect x="486.0" y="514.4" width="32.0" height="94.1" fill="url(#ditherLight)"/>
+      <path d="M 486.0,660.0 L 486.0,440.5 Q 486.0,436.0 490.5,436.0 L 513.5,436.0 Q 518.0,436.0 518.0,440.5 L 518.0,660.0 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/>
+    </g>
+    <text x="502.0" y="429.0" text-anchor="middle" class="disp" font-size="12" font-weight="700" fill="#0F172A">50.0</text>
+    <clipPath id="v2_b2_1">
+      <path d="M 522.0,660.0 L 522.0,515.2 Q 522.0,510.7 526.5,510.7 L 549.5,510.7 Q 554.0,510.7 554.0,515.2 L 554.0,660.0 Z"/>
+    </clipPath>
+    <g clip-path="url(#v2_b2_1)">
+      <rect x="522.0" y="510.7" width="32.0" height="149.3" fill="url(#blueMid)"/>
+      <ellipse cx="531.0" cy="534.6" rx="27.2" ry="52.3" fill="#93C5FD" fill-opacity="0.48" filter="url(#softBlur18)"/>
+      <ellipse cx="545.7" cy="621.2" rx="24.0" ry="44.8" fill="#1D4ED8" fill-opacity="0.45" filter="url(#softBlur18)"/>
+      <rect x="522.0" y="510.7" width="32.0" height="77.6" fill="url(#halftoneLight)"/>
+      <rect x="522.0" y="562.9" width="32.0" height="62.7" fill="url(#ditherLight)"/>
+      <path d="M 522.0,660.0 L 522.0,515.2 Q 522.0,510.7 526.5,510.7 L 549.5,510.7 Q 554.0,510.7 554.0,515.2 L 554.0,660.0 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/>
+    </g>
+    <text x="538.0" y="503.7" text-anchor="middle" class="disp" font-size="12" font-weight="600" fill="#1D4ED8">33.3</text>
+    <clipPath id="v2_b2_2">
+      <path d="M 558.0,660.0 L 558.0,365.8 Q 558.0,361.3 562.5,361.3 L 585.5,361.3 Q 590.0,361.3 590.0,365.8 L 590.0,660.0 Z"/>
+    </clipPath>
+    <g clip-path="url(#v2_b2_2)">
+      <rect x="558.0" y="361.3" width="32.0" height="298.7" fill="url(#blueSoft)"/>
+      <ellipse cx="567.0" cy="409.1" rx="27.2" ry="104.5" fill="#93C5FD" fill-opacity="0.48" filter="url(#softBlur18)"/>
+      <ellipse cx="581.7" cy="582.3" rx="24.0" ry="89.6" fill="#3B82F6" fill-opacity="0.45" filter="url(#softBlur18)"/>
+      <rect x="558.0" y="361.3" width="32.0" height="155.3" fill="url(#halftoneBlue)"/>
+      <rect x="558.0" y="465.9" width="32.0" height="125.4" fill="url(#ditherMid)"/>
+      <path d="M 558.0,660.0 L 558.0,365.8 Q 558.0,361.3 562.5,361.3 L 585.5,361.3 Q 590.0,361.3 590.0,365.8 L 590.0,660.0 Z" fill="none" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1"/>
+    </g>
+    <text x="574.0" y="354.3" text-anchor="middle" class="disp" font-size="12" font-weight="600" fill="#475569">66.7</text><text x="538.0" y="683" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#0F172A">svc</text><text x="538.0" y="701" text-anchor="middle" class="sans" font-size="11" font-weight="500" fill="#64748B">w=0.5 / 0.5</text>
+    <clipPath id="v2_b3_0">
+      <path d="M 654.0,660.0 L 654.0,440.5 Q 654.0,436.0 658.5,436.0 L 681.5,436.0 Q 686.0,436.0 686.0,440.5 L 686.0,660.0 Z"/>
+    </clipPath>
+    <g clip-path="url(#v2_b3_0)">
+      <rect x="654.0" y="436.0" width="32.0" height="224.0" fill="url(#slateBar)"/>
+      <ellipse cx="663.0" cy="471.8" rx="27.2" ry="78.4" fill="#94A3B8" fill-opacity="0.48" filter="url(#softBlur18)"/>
+      <ellipse cx="677.7" cy="601.8" rx="24.0" ry="67.2" fill="#1E293B" fill-opacity="0.45" filter="url(#softBlur18)"/>
+      <rect x="654.0" y="436.0" width="32.0" height="116.5" fill="url(#halftoneLight)"/>
+      <rect x="654.0" y="514.4" width="32.0" height="94.1" fill="url(#ditherLight)"/>
+      <path d="M 654.0,660.0 L 654.0,440.5 Q 654.0,436.0 658.5,436.0 L 681.5,436.0 Q 686.0,436.0 686.0,440.5 L 686.0,660.0 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/>
+    </g>
+    <text x="670.0" y="429.0" text-anchor="middle" class="disp" font-size="12" font-weight="700" fill="#0F172A">50.0</text>
+    <clipPath id="v2_b3_1">
+      <path d="M 690.0,660.0 L 690.0,589.8 Q 690.0,585.3 694.5,585.3 L 717.5,585.3 Q 722.0,585.3 722.0,589.8 L 722.0,660.0 Z"/>
+    </clipPath>
+    <g clip-path="url(#v2_b3_1)">
+      <rect x="690.0" y="585.3" width="32.0" height="74.7" fill="url(#blueMid)"/>
+      <ellipse cx="699.0" cy="597.3" rx="27.2" ry="26.1" fill="#93C5FD" fill-opacity="0.48" filter="url(#softBlur18)"/>
+      <ellipse cx="713.7" cy="640.6" rx="24.0" ry="22.4" fill="#1D4ED8" fill-opacity="0.45" filter="url(#softBlur18)"/>
+      <rect x="690.0" y="585.3" width="32.0" height="38.8" fill="url(#halftoneLight)"/>
+      <rect x="690.0" y="611.5" width="32.0" height="31.4" fill="url(#ditherLight)"/>
+      <path d="M 690.0,660.0 L 690.0,589.8 Q 690.0,585.3 694.5,585.3 L 717.5,585.3 Q 722.0,585.3 722.0,589.8 L 722.0,660.0 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/>
+    </g>
+    <text x="706.0" y="578.3" text-anchor="middle" class="disp" font-size="12" font-weight="600" fill="#1D4ED8">16.7</text>
+    <clipPath id="v2_b3_2">
+      <path d="M 726.0,660.0 L 726.0,291.2 Q 726.0,286.7 730.5,286.7 L 753.5,286.7 Q 758.0,286.7 758.0,291.2 L 758.0,660.0 Z"/>
+    </clipPath>
+    <g clip-path="url(#v2_b3_2)">
+      <rect x="726.0" y="286.7" width="32.0" height="373.3" fill="url(#blueSoft)"/>
+      <ellipse cx="735.0" cy="346.4" rx="27.2" ry="130.7" fill="#93C5FD" fill-opacity="0.48" filter="url(#softBlur18)"/>
+      <ellipse cx="749.7" cy="562.9" rx="24.0" ry="112.0" fill="#3B82F6" fill-opacity="0.45" filter="url(#softBlur18)"/>
+      <rect x="726.0" y="286.7" width="32.0" height="194.1" fill="url(#halftoneBlue)"/>
+      <rect x="726.0" y="417.3" width="32.0" height="156.8" fill="url(#ditherMid)"/>
+      <path d="M 726.0,660.0 L 726.0,291.2 Q 726.0,286.7 730.5,286.7 L 753.5,286.7 Q 758.0,286.7 758.0,291.2 L 758.0,660.0 Z" fill="none" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1"/>
+    </g>
+    <text x="742.0" y="279.7" text-anchor="middle" class="disp" font-size="12" font-weight="600" fill="#475569">83.3</text><text x="706.0" y="683" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#0F172A">svc</text><text x="706.0" y="701" text-anchor="middle" class="sans" font-size="11" font-weight="500" fill="#64748B">w=1.0 / 1.0</text>
+    <clipPath id="v2_b4_0">
+      <path d="M 822.0,660.0 L 822.0,477.8 Q 822.0,473.3 826.5,473.3 L 849.5,473.3 Q 854.0,473.3 854.0,477.8 L 854.0,660.0 Z"/>
+    </clipPath>
+    <g clip-path="url(#v2_b4_0)">
+      <rect x="822.0" y="473.3" width="32.0" height="186.7" fill="url(#slateBar)"/>
+      <ellipse cx="831.0" cy="503.2" rx="27.2" ry="65.3" fill="#94A3B8" fill-opacity="0.48" filter="url(#softBlur18)"/>
+      <ellipse cx="845.7" cy="611.5" rx="24.0" ry="56.0" fill="#1E293B" fill-opacity="0.45" filter="url(#softBlur18)"/>
+      <rect x="822.0" y="473.3" width="32.0" height="97.1" fill="url(#halftoneLight)"/>
+      <rect x="822.0" y="538.7" width="32.0" height="78.4" fill="url(#ditherLight)"/>
+      <path d="M 822.0,660.0 L 822.0,477.8 Q 822.0,473.3 826.5,473.3 L 849.5,473.3 Q 854.0,473.3 854.0,477.8 L 854.0,660.0 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/>
+    </g>
+    <text x="838.0" y="466.3" text-anchor="middle" class="disp" font-size="12" font-weight="700" fill="#0F172A">41.7</text>
+    <clipPath id="v2_b4_1">
+      <path d="M 858.0,660.0 L 858.0,589.8 Q 858.0,585.3 862.5,585.3 L 885.5,585.3 Q 890.0,585.3 890.0,589.8 L 890.0,660.0 Z"/>
+    </clipPath>
+    <g clip-path="url(#v2_b4_1)">
+      <rect x="858.0" y="585.3" width="32.0" height="74.7" fill="url(#blueMid)"/>
+      <ellipse cx="867.0" cy="597.3" rx="27.2" ry="26.1" fill="#93C5FD" fill-opacity="0.48" filter="url(#softBlur18)"/>
+      <ellipse cx="881.7" cy="640.6" rx="24.0" ry="22.4" fill="#1D4ED8" fill-opacity="0.45" filter="url(#softBlur18)"/>
+      <rect x="858.0" y="585.3" width="32.0" height="38.8" fill="url(#halftoneLight)"/>
+      <rect x="858.0" y="611.5" width="32.0" height="31.4" fill="url(#ditherLight)"/>
+      <path d="M 858.0,660.0 L 858.0,589.8 Q 858.0,585.3 862.5,585.3 L 885.5,585.3 Q 890.0,585.3 890.0,589.8 L 890.0,660.0 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/>
+    </g>
+    <text x="874.0" y="578.3" text-anchor="middle" class="disp" font-size="12" font-weight="600" fill="#1D4ED8">16.7</text>
+    <clipPath id="v2_b4_2">
+      <path d="M 894.0,660.0 L 894.0,365.8 Q 894.0,361.3 898.5,361.3 L 921.5,361.3 Q 926.0,361.3 926.0,365.8 L 926.0,660.0 Z"/>
+    </clipPath>
+    <g clip-path="url(#v2_b4_2)">
+      <rect x="894.0" y="361.3" width="32.0" height="298.7" fill="url(#blueSoft)"/>
+      <ellipse cx="903.0" cy="409.1" rx="27.2" ry="104.5" fill="#93C5FD" fill-opacity="0.48" filter="url(#softBlur18)"/>
+      <ellipse cx="917.7" cy="582.3" rx="24.0" ry="89.6" fill="#3B82F6" fill-opacity="0.45" filter="url(#softBlur18)"/>
+      <rect x="894.0" y="361.3" width="32.0" height="155.3" fill="url(#halftoneBlue)"/>
+      <rect x="894.0" y="465.9" width="32.0" height="125.4" fill="url(#ditherMid)"/>
+      <path d="M 894.0,660.0 L 894.0,365.8 Q 894.0,361.3 898.5,361.3 L 921.5,361.3 Q 926.0,361.3 926.0,365.8 L 926.0,660.0 Z" fill="none" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1"/>
+    </g>
+    <text x="910.0" y="354.3" text-anchor="middle" class="disp" font-size="12" font-weight="600" fill="#475569">66.7</text><text x="874.0" y="683" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#0F172A">dare_ties</text><text x="874.0" y="701" text-anchor="middle" class="sans" font-size="11" font-weight="500" fill="#64748B">dr=0.3 · d=0.6</text>
+    <clipPath id="v2_b5_0">
+      <path d="M 990.0,660.0 L 990.0,477.8 Q 990.0,473.3 994.5,473.3 L 1017.5,473.3 Q 1022.0,473.3 1022.0,477.8 L 1022.0,660.0 Z"/>
+    </clipPath>
+    <g clip-path="url(#v2_b5_0)">
+      <rect x="990.0" y="473.3" width="32.0" height="186.7" fill="url(#slateBar)"/>
+      <ellipse cx="999.0" cy="503.2" rx="27.2" ry="65.3" fill="#94A3B8" fill-opacity="0.48" filter="url(#softBlur18)"/>
+      <ellipse cx="1013.7" cy="611.5" rx="24.0" ry="56.0" fill="#1E293B" fill-opacity="0.45" filter="url(#softBlur18)"/>
+      <rect x="990.0" y="473.3" width="32.0" height="97.1" fill="url(#halftoneLight)"/>
+      <rect x="990.0" y="538.7" width="32.0" height="78.4" fill="url(#ditherLight)"/>
+      <path d="M 990.0,660.0 L 990.0,477.8 Q 990.0,473.3 994.5,473.3 L 1017.5,473.3 Q 1022.0,473.3 1022.0,477.8 L 1022.0,660.0 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/>
+    </g>
+    <text x="1006.0" y="466.3" text-anchor="middle" class="disp" font-size="12" font-weight="700" fill="#0F172A">41.7</text><rect x="1026.0" y="658.0" width="32.0" height="2" fill="#94A3B8"/><text x="1042.0" y="653.0" text-anchor="middle" class="disp" font-size="12" font-weight="600" fill="#1D4ED8">0.0</text>
+    <clipPath id="v2_b5_2">
+      <path d="M 1062.0,660.0 L 1062.0,291.2 Q 1062.0,286.7 1066.5,286.7 L 1089.5,286.7 Q 1094.0,286.7 1094.0,291.2 L 1094.0,660.0 Z"/>
+    </clipPath>
+    <g clip-path="url(#v2_b5_2)">
+      <rect x="1062.0" y="286.7" width="32.0" height="373.3" fill="url(#blueSoft)"/>
+      <ellipse cx="1071.0" cy="346.4" rx="27.2" ry="130.7" fill="#93C5FD" fill-opacity="0.48" filter="url(#softBlur18)"/>
+      <ellipse cx="1085.7" cy="562.9" rx="24.0" ry="112.0" fill="#3B82F6" fill-opacity="0.45" filter="url(#softBlur18)"/>
+      <rect x="1062.0" y="286.7" width="32.0" height="194.1" fill="url(#halftoneBlue)"/>
+      <rect x="1062.0" y="417.3" width="32.0" height="156.8" fill="url(#ditherMid)"/>
+      <path d="M 1062.0,660.0 L 1062.0,291.2 Q 1062.0,286.7 1066.5,286.7 L 1089.5,286.7 Q 1094.0,286.7 1094.0,291.2 L 1094.0,660.0 Z" fill="none" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1"/>
+    </g>
+    <text x="1078.0" y="279.7" text-anchor="middle" class="disp" font-size="12" font-weight="600" fill="#475569">83.3</text><text x="1042.0" y="683" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#0F172A">math_sapo</text><text x="1042.0" y="701" text-anchor="middle" class="sans" font-size="11" font-weight="500" fill="#64748B">parent (70 st)</text>
+    <clipPath id="v2_b6_0">
+      <path d="M 1158.0,660.0 L 1158.0,477.8 Q 1158.0,473.3 1162.5,473.3 L 1185.5,473.3 Q 1190.0,473.3 1190.0,477.8 L 1190.0,660.0 Z"/>
+    </clipPath>
+    <g clip-path="url(#v2_b6_0)">
+      <rect x="1158.0" y="473.3" width="32.0" height="186.7" fill="url(#slateBar)"/>
+      <ellipse cx="1167.0" cy="503.2" rx="27.2" ry="65.3" fill="#94A3B8" fill-opacity="0.48" filter="url(#softBlur18)"/>
+      <ellipse cx="1181.7" cy="611.5" rx="24.0" ry="56.0" fill="#1E293B" fill-opacity="0.45" filter="url(#softBlur18)"/>
+      <rect x="1158.0" y="473.3" width="32.0" height="97.1" fill="url(#halftoneLight)"/>
+      <rect x="1158.0" y="538.7" width="32.0" height="78.4" fill="url(#ditherLight)"/>
+      <path d="M 1158.0,660.0 L 1158.0,477.8 Q 1158.0,473.3 1162.5,473.3 L 1185.5,473.3 Q 1190.0,473.3 1190.0,477.8 L 1190.0,660.0 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/>
+    </g>
+    <text x="1174.0" y="466.3" text-anchor="middle" class="disp" font-size="12" font-weight="700" fill="#0F172A">41.7</text><rect x="1194.0" y="658.0" width="32.0" height="2" fill="#94A3B8"/><text x="1210.0" y="653.0" text-anchor="middle" class="disp" font-size="12" font-weight="600" fill="#1D4ED8">0.0</text>
+    <clipPath id="v2_b6_2">
+      <path d="M 1230.0,660.0 L 1230.0,291.2 Q 1230.0,286.7 1234.5,286.7 L 1257.5,286.7 Q 1262.0,286.7 1262.0,291.2 L 1262.0,660.0 Z"/>
+    </clipPath>
+    <g clip-path="url(#v2_b6_2)">
+      <rect x="1230.0" y="286.7" width="32.0" height="373.3" fill="url(#blueSoft)"/>
+      <ellipse cx="1239.0" cy="346.4" rx="27.2" ry="130.7" fill="#93C5FD" fill-opacity="0.48" filter="url(#softBlur18)"/>
+      <ellipse cx="1253.7" cy="562.9" rx="24.0" ry="112.0" fill="#3B82F6" fill-opacity="0.45" filter="url(#softBlur18)"/>
+      <rect x="1230.0" y="286.7" width="32.0" height="194.1" fill="url(#halftoneBlue)"/>
+      <rect x="1230.0" y="417.3" width="32.0" height="156.8" fill="url(#ditherMid)"/>
+      <path d="M 1230.0,660.0 L 1230.0,291.2 Q 1230.0,286.7 1234.5,286.7 L 1257.5,286.7 Q 1262.0,286.7 1262.0,291.2 L 1262.0,660.0 Z" fill="none" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1"/>
+    </g>
+    <text x="1246.0" y="279.7" text-anchor="middle" class="disp" font-size="12" font-weight="600" fill="#475569">83.3</text><text x="1210.0" y="683" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#0F172A">logic_sapo</text><text x="1210.0" y="701" text-anchor="middle" class="sans" font-size="11" font-weight="500" fill="#64748B">parent (16 st)</text>
+    <clipPath id="v2_b7_0">
+      <path d="M 1326.0,660.0 L 1326.0,515.2 Q 1326.0,510.7 1330.5,510.7 L 1353.5,510.7 Q 1358.0,510.7 1358.0,515.2 L 1358.0,660.0 Z"/>
+    </clipPath>
+    <g clip-path="url(#v2_b7_0)">
+      <rect x="1326.0" y="510.7" width="32.0" height="149.3" fill="url(#slateBar)"/>
+      <ellipse cx="1335.0" cy="534.6" rx="27.2" ry="52.3" fill="#94A3B8" fill-opacity="0.48" filter="url(#softBlur18)"/>
+      <ellipse cx="1349.7" cy="621.2" rx="24.0" ry="44.8" fill="#1E293B" fill-opacity="0.45" filter="url(#softBlur18)"/>
+      <rect x="1326.0" y="510.7" width="32.0" height="77.6" fill="url(#halftoneLight)"/>
+      <rect x="1326.0" y="562.9" width="32.0" height="62.7" fill="url(#ditherLight)"/>
+      <path d="M 1326.0,660.0 L 1326.0,515.2 Q 1326.0,510.7 1330.5,510.7 L 1353.5,510.7 Q 1358.0,510.7 1358.0,515.2 L 1358.0,660.0 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1"/>
+    </g>
+    <text x="1342.0" y="503.7" text-anchor="middle" class="disp" font-size="12" font-weight="700" fill="#0F172A">33.3</text><rect x="1362.0" y="658.0" width="32.0" height="2" fill="#94A3B8"/><text x="1378.0" y="653.0" text-anchor="middle" class="disp" font-size="12" font-weight="600" fill="#1D4ED8">0.0</text>
+    <clipPath id="v2_b7_2">
+      <path d="M 1398.0,660.0 L 1398.0,365.8 Q 1398.0,361.3 1402.5,361.3 L 1425.5,361.3 Q 1430.0,361.3 1430.0,365.8 L 1430.0,660.0 Z"/>
+    </clipPath>
+    <g clip-path="url(#v2_b7_2)">
+      <rect x="1398.0" y="361.3" width="32.0" height="298.7" fill="url(#blueSoft)"/>
+      <ellipse cx="1407.0" cy="409.1" rx="27.2" ry="104.5" fill="#93C5FD" fill-opacity="0.48" filter="url(#softBlur18)"/>
+      <ellipse cx="1421.7" cy="582.3" rx="24.0" ry="89.6" fill="#3B82F6" fill-opacity="0.45" filter="url(#softBlur18)"/>
+      <rect x="1398.0" y="361.3" width="32.0" height="155.3" fill="url(#halftoneBlue)"/>
+      <rect x="1398.0" y="465.9" width="32.0" height="125.4" fill="url(#ditherMid)"/>
+      <path d="M 1398.0,660.0 L 1398.0,365.8 Q 1398.0,361.3 1402.5,361.3 L 1425.5,361.3 Q 1430.0,361.3 1430.0,365.8 L 1430.0,660.0 Z" fill="none" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1"/>
+    </g>
+    <text x="1414.0" y="354.3" text-anchor="middle" class="disp" font-size="12" font-weight="600" fill="#475569">66.7</text><text x="1378.0" y="683" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#0F172A">slerp</text><text x="1378.0" y="701" text-anchor="middle" class="sans" font-size="11" font-weight="500" fill="#64748B">t=0.5</text><rect x="44" y="748" width="550" height="98" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/><text x="62" y="772" class="sans" font-size="11" font-weight="800" letter-spacing="0.9" fill="#13718B">WHY ORTHO_TIES (W=0.5/0.5, D=0.6) WINS</text><text x="62" y="792" class="sans" font-size="13" font-weight="400" fill="#334155">Resolving sign conflicts and orthogonalizing task vectors stops</text><text x="62" y="810" class="sans" font-size="13" font-weight="400" fill="#334155">interference seen in SLERP (33.3%) and DARE-TIES (41.7%), raising Math 0%</text><text x="62" y="828" class="sans" font-size="13" font-weight="400" fill="#334155">-&gt; 50% while preserving 83.3% Logic.</text>
+    <clipPath id="v2_tokcard">
+      <rect x="610.0" y="748.0" width="423.0" height="98.0"/>
+    </clipPath>
+    <g clip-path="url(#v2_tokcard)">
+      <rect x="610.0" y="748.0" width="423.0" height="98.0" fill="url(#greenSoft)"/>
+      <ellipse cx="715.8" cy="769.6" rx="203.0" ry="44.1" fill="#ECFDF5" fill-opacity="0.55" filter="url(#softBlur18)"/>
+      <ellipse cx="939.9" cy="824.4" rx="190.3" ry="41.2" fill="#10B981" fill-opacity="0.26" filter="url(#softBlur18)"/>
+      <rect x="610.0" y="748.0" width="423.0" height="56.8" fill="url(#halftoneGreen)"/>
+      <rect x="610.0" y="783.3" width="423.0" height="62.7" fill="url(#ditherGreen)"/>
+    </g>
+    <rect x="610.0" y="748.0" width="423.0" height="98.0" fill="none" stroke="#34D399" stroke-width="1"/>
+    <text x="628" y="772" class="sans" font-size="11" font-weight="800" letter-spacing="0.9" fill="#064E3B">STAGE 4 MIXRL POLISH</text><text x="628" y="792" class="sans" font-size="13" font-weight="400" fill="#065F46">24 mixed-domain SAPO steps across 19,450 prompts</text><text x="628" y="810" class="sans" font-size="13" font-weight="400" fill="#065F46">(lr=3e-6, 10,240 completion length) trained directly</text><text x="628" y="828" class="sans" font-size="13" font-weight="400" fill="#065F46">on the merged checkpoint.</text><rect x="1049" y="748" width="423" height="98" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/><text x="1067" y="772" class="sans" font-size="11" font-weight="800" letter-spacing="0.9" fill="#13718B">FULL-VOCAB KL GATE (32 SEQS)</text><text x="1067" y="792" class="sans" font-size="13" font-weight="400" fill="#334155">Verified against base Qwen/Qwen3.5-9B: mean_kl = 2.58</text><text x="1067" y="810" class="sans" font-size="13" font-weight="400" fill="#334155">nats, max_seq_kl = 4.04 nats.</text></svg>
