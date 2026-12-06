@@ -1,185 +1,110 @@
-# Post-Training RL Pipeline
+# Post-Training RL: Qwen3.5-9B MixRL + DFlash
 
-> **Goal**: RL post-training for PhD-level math (Putnam competition) using Qwen3.5-9B on Modal GPU infrastructure.
->
-> **Baseline scores** (Qwen3.5-9B, no RL training): GSM8K 50%, Putnam-AXIOM 50%, AIME 50%, MATH-500 20%
->
-> **Target after RL**: GSM8K 70-80%, Putnam 60-70%, AIME 60-70%
+End-to-end RL post-training, weight-space model merging, and quantized speculative inference for reasoning on `Qwen/Qwen3.5-9B`.
+
+- **Training cost:** ~$34.61 on Modal (L40S / A100) across 4 zero-leakage stages
+- **Unseen evaluation (964 prompts @ 32K context):** **70.1% Pass@1** (676 / 964) across 9 math & logic benchmarks
+- **Weight-space merge (`ortho_ties` on CPU):** **66.67%** (`+25.0 pts` over both specialist parents, `2.58 nats` full-vocab KL)
+- **Serving (`llama.cpp` + DFlash on free Colab T4):** **132.06 tok/s** (`119.34–142.61 tok/s`, `7,833 MiB` VRAM, `4.4x` over baked baseline)
 
 ---
 
-## Architecture
+## Repository Structure
 
-```
+```text
 post-training-rl/
-├── README.md              ← you are here
-├── calculator/            ← Agentic calculator with tool-use harness
-│   ├── calculator.py      ← 3 tools: calculator, formula_sheet, verify (55/55 tests)
-│   ├── modal_calc.py      ← Modal integration with Qwen3.5-2B on T4
-│   └── README.md          ← Calculator docs
-├── pipeline/              ← RL post-training pipeline
-│   ├── rl_training.py     ← GRPO + RIPO + Score Centering training loop
-│   ├── benchmark.py       ← 20+ dataset benchmarking harness
-│   ├── baseline_eval.py   ← Qwen3.5-9B baseline evaluation on Modal L40S
-│   ├── run_pipeline.py    ← Orchestration: --test, --analyze, --train, --benchmark
-│   ├── analyze_putnam.py  ← Putnam-AXIOM dataset analysis
-│   ├── probe_formulas.py  ← Formula knowledge probe
-│   ├── modal_formula_sheet.py ← Formula sheet generation
-│   ├── analysis.json      ← Putnam dataset analysis (31KB)
-│   ├── probe_results.json ← Formula probe results (17/17 correct)
-│   ├── topic_to_formulas.json ← 90 formulas across 13 math topics
-│   ├── baseline_scores.md ← Qwen3.5-9B baseline scores
-│   ├── formula_sheet_prompt.txt ← Prompt template for formula generation
-│   └── README.md          ← Pipeline docs
-├── chat/                  ← Qwen3.5-9B interactive chat server
-│   └── modal_chat.py      ← @app.cls pattern, model stays warm in VRAM
-├── tiny-gpu/              ← 4GB VRAM solution
-│   └── modal_4gb.py       ← Qwen3.5-2B on T4 with llama.cpp GGUF
-├── docs/                  ← Lessons learned
-│   ├── modal-lessons.md   ← 7 Modal infrastructure lessons
-│   └── session-lessons.md ← 12 session lessons (model selection, thinking mode, etc.)
-└── logs/                  ← Baseline evaluation logs
-    ├── baseline_9b_results.log    ← Final 9B scores
-    ├── baseline_async_full.log    ← Async parallel run
-    ├── baseline_async_results.log ← Async results
-    ├── baseline_clean_results.log ← Cleaned results
-    ├── baseline_final_results.log ← Final results
-    ├── baseline_fixed_results.log ← Fixed thinking mode results
-    └── baseline_results.log       ← First 2B baseline attempt
+├── prod/                  # Production 4-stage MixRL + Weight-Space + DFlash CLI suite
+│   ├── modal_train.py     # Modal orchestrator (SFT warmup, SAPO RLVR, KL gate, Maj@k eval)
+│   ├── datasets_builder.py# Zero-leakage train / val_hillclimb / unseen eval builder
+│   ├── weight_space.py    # CPU LoRA algebra (linear, TIES, DARE-TIES, SLERP, ortho_ties)
+│   ├── verifiers.py       # Balanced-brace \boxed extractor, math-verify/SymPy, ZebraLogic, BBEH
+│   ├── observability.py   # Per-step reward/truncation telemetry + rollouts/*.jsonl logger
+│   ├── chat_cli.py        # Merged LoRA exporter & streaming CLI client over SSH tunnel
+│   ├── test_prod.py       # Offline CPU verification suite
+│   └── README.md          # Detailed production Modal runbook
+├── pipeline/              # Initial Putnam-AXIOM exploration, formula probes & RIPO prototypes
+├── calculator/            # Safe Python/SymPy agentic calculator & 90-formula tool harness (55/55 tests)
+├── chat/                  # Interactive Qwen3.5-9B warm Modal L40S server
+├── tiny-gpu/              # 4GB VRAM GGUF quantization & Modal T4 llama.cpp setup
+├── docs/                  # Infrastructure & RL training lessons learned
+└── logs/                  # Initial Qwen3.5 baseline evaluation logs
 ```
+
+---
+
+## 4-Stage Pipeline Results (`prod/`)
+
+| Stage | Objective | Details |
+| --- | --- | --- |
+| **Stage 1: Cold-Start SFT** | Structural alignment | 157 steps on 2,500 verified `DeepMath-103K` traces (`</think>` + `\boxed{...}`) |
+| **Stage 2: Specialist SAPO** | Domain RLVR | Separate `r=32, alpha=64` LoRA runs: `math_sapo` (70 steps) & `logic_sapo` (16 steps) |
+| **Stage 3: Weight-Space Merge** | CPU hill-climb | Disjoint `val_hillclimb` sweep picks `ortho_ties` (`w=0.5/0.5, d=0.6`) with 0 GPU steps |
+| **Stage 4: MixRL + KL Gate** | Multi-domain polish | 24 SAPO steps across 19,450 prompts; `mean_kl = 2.58 nats` vs base across 32 seqs |
+
+### Weight-Space Merge Sweep (`val_hillclimb`)
+
+| Method | Mean Accuracy | Math Acc | Logic Acc |
+| --- | --- | --- | --- |
+| `slerp` (`t=0.5`) | 33.33% | 0.0% | 66.7% |
+| `math_sapo` / `logic_sapo` parents | 41.67% | 0.0% | 83.3% |
+| `dare_ties` (`dr=0.3, d=0.6`) | 41.67% | 16.7% | 66.7% |
+| `svc` (`w=0.5/0.5`, `w=1.0/1.0`) | 50.00% | 16.7–33.3% | 66.7–83.3% |
+| `ties` (`d=0.6`) | 58.33% | 33.3% | 83.3% |
+| **`ortho_ties` (`w=0.5/0.5, d=0.6`)** | **66.67%** | **50.0%** | **83.3%** |
+
+### Final Unseen Benchmark Eval (964 Prompts @ 32,768 Tokens)
+
+Evaluated via batched vLLM (`8,021,572` generated tokens in `1,281.29s` at `6,260.5 tok/s` aggregate):
+
+| Benchmark | Correct / Total | Pass@1 |
+| --- | --- | --- |
+| MATH-500 | 96 / 100 | 96.0% |
+| GSM8K | 95 / 100 | 95.0% |
+| Reasoning-Gym Analytical | 99 / 125 | 79.2% |
+| ZebraLogic | 70 / 100 | 70.0% |
+| Reasoning-Gym Logic | 85 / 125 | 68.0% |
+| AIME 2025 | 20 / 30 | 66.7% |
+| Putnam-AXIOM Variations | 60 / 100 | 60.0% |
+| Putnam-AXIOM | 55 / 100 | 55.0% |
+| BBEH | 96 / 184 | 52.2% |
+| **Overall Unseen Aggregate** | **676 / 964** | **70.1%** |
+
+### Serving Benchmarks (Free Colab Tesla T4, 14,912 MiB VRAM)
+
+Baking all three RL LoRA stages (`r=96`, 128 adapted tensors) via `llama-export-lora` (`llama.cpp b12774`) into `Q4_K_M` and pairing with `z-lab/Qwen3.5-9B-DFlash` (`block=16`):
+
+| Serving Configuration | Decode Speed | Notes |
+| --- | --- | --- |
+| Base `Q4_K_M` + runtime `--lora` | 24.15 tok/s | 1.11 tok/s prompt eval, adapter GEMM overhead |
+| Baked `Q4_K_M` baseline | 27.98–30.30 tok/s | `pp512: 970 tok/s` |
+| Baked `Q4_K_M` + native `draft-mtp` | 41.79 tok/s | `371/419 = 88.5%` acceptance |
+| Baked `Q4_K_M` + DFlash (`block=8`) | 106.78 tok/s | `437/586 = 74.6%` acceptance |
+| **Baked `Q4_K_M` + DFlash (`block=16`)** | **132.06 tok/s** | `119.34–142.61 tok/s`, `7,833 MiB` VRAM (`4.4x` vs baked) |
 
 ---
 
 ## Quick Start
 
-### Prerequisites
-
-- Modal account with billing set up: `modal token new`
-- Python 3.10+ with `.venv` at project root
-
-### Run Local Tests (No GPU)
+### Local CPU Tests (No GPU Needed)
 
 ```bash
-.venv/bin/python3 post-training-rl/pipeline/run_pipeline.py --test
+python3 prod/test_prod.py
+python3 prod/weight_space.py
+python3 calculator/calculator.py
+python3 pipeline/run_pipeline.py --test
 ```
 
-### Baseline Evaluation (Modal L40S, ~$2)
+### Production Modal Runbook (`prod/`)
 
 ```bash
-modal run post-training-rl/pipeline/baseline_eval.py
+modal run prod/modal_train.py::smoke_check
+modal run prod/modal_train.py::prepare_data
+modal run prod/modal_train.py::train_sft
+modal run prod/modal_train.py::train_grpo --domain-mode math --loss-type sapo --max-steps 300 --run-tag math_sapo
+modal run prod/modal_train.py::train_grpo --domain-mode logic --loss-type sapo --max-steps 300 --run-tag logic_sapo
+modal run prod/modal_train.py::hill_climb_merge --adapters /outputs/adapters/math_sapo,/outputs/adapters/logic_sapo
+modal run prod/modal_train.py::kl_check
+modal run prod/modal_train.py::evaluate --k-samples 8 --tag final_best
 ```
 
-### RL Training (Modal A100 80GB, ~$2.50/hr)
-
-```bash
-modal run post-training-rl/pipeline/run_pipeline.py::train
-```
-
-### Benchmark on 20+ Datasets
-
-```bash
-modal run post-training-rl/pipeline/run_pipeline.py::benchmark
-```
-
-### Interactive Chat (Modal L40S, ~$2/hr)
-
-```bash
-modal run post-training-rl/chat/modal_chat.py --interactive
-```
-
----
-
-## Key Techniques
-
-### RIPO (Riemannian Isometric Policy Optimization)
-
-Replaces Euclidean clipping in PPO with isometric updates on the Riemannian manifold. Dynamically adapts the clipping boundary to local geometry, permitting larger updates for low-probability actions while constraining high-probability actions. Up to 60% improvement over GRPO on AIME24.
-
-**Paper**: "Beyond Euclidean Clipping: Overcoming Exploration Collapse in LLM RL via Riemannian Isometric Policy Optimization" (ICML 2026)
-
-### Score Centering
-
-Additive drift correction for off-policy RL stability. Subtracts the expected score under the sampler distribution at each token prefix, canceling the drift term entirely without importance sampling ratios. No variance inflation, works under severe quantization.
-
-**Paper**: "Score Centering Stabilizes Off-policy Reinforcement Learning" (arXiv 2609.20807, Together AI)
-
-### Agentic Calculator
-
-3-tool harness that amplifies small model capability:
-
-1. **`calculator`**: Safe Python eval with sympy + math modules, timeout protection, code injection prevention
-2. **`formula_sheet`**: 90 formulas across 13 math topics (number theory, combinatorics, algebra, calculus, geometry, sequences, probability, linear algebra, real analysis, complex analysis, ODEs, functional equations, trigonometry)
-3. **`verify`**: Answer checking with math-verify library
-
-The model reasons about *what* to compute; the tools handle execution. 55/55 edge case tests pass.
-
----
-
-## Baseline Scores (Qwen3.5-9B, No RL)
-
-| Benchmark | Score | Correct/Total |
-|---|---|---|
-| GSM8K | **50%** | 5/10 |
-| Putnam-AXIOM | **50%** | 5/10 |
-| AIME | **50%** | 5/10 |
-| MATH-500 | **20%** | 2/10 |
-
-**Setup**: Qwen3.5-9B BF16, Modal L40S (48GB), thinking mode ON, 2048 max tokens, batch size 3.
-
----
-
-## Modal GPU Cost Reference
-
-| GPU | VRAM | $/hr | Our Use Case |
-|---|---|---|---|
-| T4 | 16 GB | $0.59 | Tiny model inference (4GB solution) |
-| L40S | 48 GB | $1.95 | Qwen3.5-9B chat + baseline eval |
-| A100 80GB | 80 GB | $2.50 | RL training with GRPO/RIPO |
-| H100 | 80 GB | $3.95 | FP8 training, multi-GPU scale |
-
----
-
-## Formula Knowledge Probe
-
-Qwen3.5-9B was probed on 17 Putnam-level math formulas. Result: **17/17 correct (100%)**.
-
-The model knows all formulas but the formula sheet is kept as a convenience tool during RL training to reduce reasoning burden.
-
----
-
-## Lessons Learned
-
-- **Model selection**: 9B on L40S ($1.95/hr) is the sweet spot — 5x better baseline than 2B on T4
-- **Thinking mode**: Disable for structured output, enable for reasoning evaluation
-- **Save raw outputs**: Never trust automated scorers without manual spot-checking
-- **Batch, don't loop**: Parallel generation is 5x faster than sequential
-- **Use math-verify**: Don't roll your own answer verifier
-- **Clamp Fisher info**: RIPO needs `fisher_info.clamp(min=1e-8)` to avoid NaNs
-- **Check dataset splits**: Putnam-AXIOM uses `full_eval`/`variations`, not `val`/`test`
-- **Force-add logs**: `.gitignore` blocks `*.log` — use `git add -f`
-
-See `docs/session-lessons.md` for full details on all 12 lessons.
-
----
-
-## Next Steps
-
-1. **RL training** on Modal A100 80GB (~$2.50/hr) with Qwen3.5-9B
-2. **Benchmark** on 20+ datasets to measure transfer
-3. **Looped transformer** inference from scratch (original plan)
-
----
-
-## Session Summary
-
-Built over ~2 hours on November 24, 2026. Total Modal GPU cost: ~$3.30 across formula probes, baseline evaluations, and testing.
-
-| Component | Status | Details |
-|---|---|---|
-| Agentic Calculator | ✅ 55/55 tests pass | 3 tools, safe eval, formula sheet, verify |
-| Formula Probe | ✅ 17/17 formulas correct | Qwen3.5-9B knows all Putnam-level formulas |
-| RL Training | ✅ All tests pass | GRPO + RIPO + Score Centering |
-| Benchmark Harness | ✅ All tests pass | 20+ datasets |
-| Modal Integration | ✅ Verified | Qwen3.5-9B chat on L40S, baseline eval |
-| Baseline Scores | ✅ Saved | GSM8K 50%, Putnam 50%, AIME 50%, MATH-500 20% |
-| Orchestration | ✅ Ready | `run_pipeline.py` with --test, --analyze, --train, --benchmark |
+See [prod/README.md](prod/README.md) for the full runbook and [docs/session-lessons.md](docs/session-lessons.md) for earlier Modal & 2B/9B debugging notes.
