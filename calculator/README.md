@@ -57,7 +57,7 @@ Model: "Therefore, 7^100 mod 13 = 9."
 
 ```bash
 # Run all 55 edge case tests + 4 agentic loop tests
-cd post-training-rl
+cd post-train-qwen3.5-9b
 .venv/bin/python3 calculator/calculator.py
 ```
 

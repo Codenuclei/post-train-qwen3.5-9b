@@ -147,7 +147,7 @@ Measured end-to-end on a free Google Colab Tesla T4 (`14,912 MiB` VRAM, `llama.c
 ## Repository Map
 
 ```text
-post-training-rl/
+post-train-qwen3.5-9b/
 ├── prod/                  # Flagship 4-stage MixRL, Weight-Space Merge & DFlash suite
 │   ├── modal_train.py     # Modal orchestrator (smoke_check, prepare_data, SFT, SAPO, hill_climb, kl_check, eval)
 │   ├── datasets_builder.py# Disjoint SHA-256 dataset builder (DAPO-Math, DeepMath-103K, SynLogic, RG, OR1)
