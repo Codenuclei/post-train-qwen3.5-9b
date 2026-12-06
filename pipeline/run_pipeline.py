@@ -9,28 +9,29 @@ This script runs the entire pipeline end-to-end:
 
 Usage:
     # Full pipeline (requires Modal GPU):
-    python code/putnam-axiom-pipeline/run_pipeline.py --full
+    python pipeline/run_pipeline.py --full
 
     # Just analyze dataset:
-    python code/putnam-axiom-pipeline/run_pipeline.py --analyze
+    python pipeline/run_pipeline.py --analyze
 
     # Just train (requires Modal A100):
-    python code/putnam-axiom-pipeline/run_pipeline.py --train
+    python pipeline/run_pipeline.py --train
 
     # Just benchmark (requires Modal GPU):
-    python code/putnam-axiom-pipeline/run_pipeline.py --benchmark
+    python pipeline/run_pipeline.py --benchmark
 
     # Quick local test (no GPU needed):
-    python code/putnam-axiom-pipeline/run_pipeline.py --test
+    python pipeline/run_pipeline.py --test
 """
 import argparse
+import importlib.util
 import json
 import os
 import sys
 import time
 
-# Add parent directory to path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..'))
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, REPO_ROOT)
 
 def run_analysis():
     """Step 1: Analyze Putnam-AXIOM dataset."""
@@ -43,9 +44,9 @@ def run_analysis():
     dataset = download_putnam_axiom()
     analysis = analyze_question_types(dataset)
     topic_to_formulas = identify_formulas_needed(analysis)
-    save_analysis(analysis, 'code/putnam-axiom-pipeline/analysis.json')
+    save_analysis(analysis, os.path.join(REPO_ROOT, 'pipeline', 'analysis.json'))
     
-    with open('code/putnam-axiom-pipeline/topic_to_formulas.json', 'w') as f:
+    with open(os.path.join(REPO_ROOT, 'pipeline', 'topic_to_formulas.json'), 'w') as f:
         json.dump(topic_to_formulas, f, indent=2)
     
     print("✓ Analysis complete")
@@ -57,7 +58,7 @@ def run_formula_sheet_generation():
     print("STEP 2: Generating Formula Sheet (Modal)")
     print("=" * 60)
     print("This step requires Modal authentication and GPU access.")
-    print("Run: modal run code/putnam-axiom-pipeline/modal_formula_sheet.py")
+    print("Run: modal run pipeline/modal_formula_sheet.py")
     return True
 
 def run_training():
@@ -66,7 +67,7 @@ def run_training():
     print("STEP 3: RL Training (Modal A100 80GB)")
     print("=" * 60)
     print("This step requires Modal authentication and A100 GPU access.")
-    print("Run: modal run code/putnam-axiom-pipeline/modal_rl_training.py")
+    print("Run: modal run pipeline/modal_rl_training.py")
     return True
 
 def run_benchmark(model_path=None):
@@ -75,7 +76,7 @@ def run_benchmark(model_path=None):
     print("STEP 4: Benchmarking (Modal GPU)")
     print("=" * 60)
     print("This step requires Modal authentication and GPU access.")
-    print("Run: modal run code/putnam-axiom-pipeline/modal_benchmark.py")
+    print("Run: modal run pipeline/modal_benchmark.py")
     return True
 
 def run_tests():
@@ -89,8 +90,12 @@ def run_tests():
     # Test 1: Calculator
     print("\n--- Test 1: Agentic Calculator ---")
     try:
-        sys.path.insert(0, 'code/agentic-calculator')
-        from calculator import query_formula_sheet, safe_eval, AgenticCalculator
+        calc_path = os.path.join(REPO_ROOT, 'calculator', 'calculator.py')
+        spec = importlib.util.spec_from_file_location('agentic_calculator_mod', calc_path)
+        calc_mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(calc_mod)
+        query_formula_sheet = calc_mod.query_formula_sheet
+        safe_eval = calc_mod.safe_eval
         
         # Test formula sheet
         result = query_formula_sheet('calculus')
@@ -119,7 +124,7 @@ def run_tests():
     print("\n--- Test 2: RL Components ---")
     try:
         import torch
-        sys.path.insert(0, 'code/putnam-axiom-pipeline')
+        sys.path.insert(0, os.path.join(REPO_ROOT, 'pipeline'))
         from rl_training import RIPOClippingLoss, ScoreCenteringLoss, math_reward
         
         # Test RIPO
@@ -173,7 +178,7 @@ def run_tests():
     print("\n--- Test 4: Benchmark Harness ---")
     try:
         import py_compile
-        py_compile.compile('code/putnam-axiom-pipeline/benchmark.py', doraise=True)
+        py_compile.compile(os.path.join(REPO_ROOT, 'pipeline', 'benchmark.py'), doraise=True)
         print("  ✓ Benchmark harness compiles")
     except Exception as e:
         print(f"  ✗ Benchmark test failed: {e}")

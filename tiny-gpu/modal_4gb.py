@@ -15,10 +15,10 @@ VRAM Budget (Qwen3.5-2B IQ2_M):
 
 Usage:
     # Quick test (one-shot):
-    modal run code/tiny-4gb-modal/modal_4gb.py
+    modal run tiny-gpu/modal_4gb.py
 
     # Interactive chat (model stays warm):
-    modal run code/tiny-4gb-modal/modal_4gb.py --interactive
+    modal run tiny-gpu/modal_4gb.py --interactive
 """
 import modal
 import time

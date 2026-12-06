@@ -10,7 +10,7 @@ Implements GRPO (Group Relative Policy Optimization) with:
 This is designed to run on Modal A100 80GB GPU for Qwen3.5-2B post-training.
 
 Usage:
-    python code/putnam-axiom-pipeline/rl_training.py
+    python pipeline/rl_training.py
 """
 import json
 import os

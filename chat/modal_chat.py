@@ -9,10 +9,10 @@ No restart on every prompt — only the first call pays the ~90s cold start.
 
 Usage:
     # Quick test (one-shot):
-    modal run code/qwen35_chat/modal_chat.py
+    modal run chat/modal_chat.py
 
     # Interactive chat mode (model stays warm):
-    modal run code/qwen35_chat/modal_chat.py --interactive
+    modal run chat/modal_chat.py --interactive
 """
 import modal
 import time

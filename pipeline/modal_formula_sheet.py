@@ -5,7 +5,7 @@ This script uses Qwen3.5-9B on Modal L40S GPU to generate a comprehensive
 formula sheet based on the Putnam-AXIOM dataset analysis.
 
 Usage:
-    modal run code/putnam-axiom-pipeline/modal_formula_sheet.py
+    modal run pipeline/modal_formula_sheet.py
 """
 import modal
 import json
@@ -165,7 +165,7 @@ def main():
             formula_sheet[topic] = []
 
     # Save formula sheet
-    output_path = "code/putnam-axiom-pipeline/generated_formula_sheet.json"
+    output_path = "pipeline/generated_formula_sheet.json"
     with open(output_path, 'w') as f:
         json.dump(formula_sheet, f, indent=2)
 

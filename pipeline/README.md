@@ -67,7 +67,7 @@ This pipeline implements **RLVR** (Reinforcement Learning with Verifiable Reward
 
 ```bash
 # Run all local tests
-python code/putnam-axiom-pipeline/run_pipeline.py --test
+python pipeline/run_pipeline.py --test
 ```
 
 This verifies: calculator, RIPO loss, Score Centering, math_reward, dataset loading, benchmark compilation.
@@ -75,7 +75,7 @@ This verifies: calculator, RIPO loss, Score Centering, math_reward, dataset load
 ### Step 1: Analyze Putnam-AXIOM Dataset
 
 ```bash
-python code/putnam-axiom-pipeline/run_pipeline.py --analyze
+python pipeline/run_pipeline.py --analyze
 ```
 
 Downloads the Putnam-AXIOM dataset (522 problems) and analyzes topic distribution.
@@ -91,14 +91,14 @@ Output:
 modal token new
 
 # Train on Modal A100 80GB ($2.50/hr)
-python code/putnam-axiom-pipeline/run_pipeline.py --train
+python pipeline/run_pipeline.py --train
 ```
 
 ### Step 3: Benchmark (Modal)
 
 ```bash
 # Benchmark on 20+ datasets
-python code/putnam-axiom-pipeline/run_pipeline.py --benchmark
+python pipeline/run_pipeline.py --benchmark
 ```
 
 ### Formula Knowledge Probe
@@ -132,7 +132,7 @@ Probe script: `probe_formulas.py` | Results: `probe_results.json`
 
 Test the calculator:
 ```bash
-python code/agentic-calculator/calculator.py
+python calculator/calculator.py
 ```
 
 Expected output: edge case tests passing.
@@ -141,12 +141,12 @@ Expected output: edge case tests passing.
 
 ```bash
 # Train on Modal A100 80GB ($2.50/hr)
-modal run code/putnam-axiom-pipeline/modal_rl_training.py
+modal run pipeline/modal_rl_training.py
 ```
 
 Or locally with GPU:
 ```bash
-python code/putnam-axiom-pipeline/rl_training.py
+python pipeline/rl_training.py
 ```
 
 Training configuration:
@@ -161,10 +161,10 @@ Training configuration:
 
 ```bash
 # Benchmark on all 20+ datasets
-python code/putnam-axiom-pipeline/benchmark.py --model ./checkpoints/putnam-rl/step_1000
+python pipeline/benchmark.py --model ./checkpoints/putnam-rl/step_1000
 
 # Benchmark on specific datasets
-python code/putnam-axiom-pipeline/benchmark.py --model ./checkpoints/putnam-rl/step_1000 --benchmarks putnam_axiom_val gsm8k aime_2024
+python pipeline/benchmark.py --model ./checkpoints/putnam-rl/step_1000 --benchmarks putnam_axiom_val gsm8k aime_2024
 ```
 
 ## Benchmarks
@@ -240,7 +240,7 @@ Qwen3.5-9B knows all Putnam-level formulas (17/17 correct on probe). The formula
 ## File Structure
 
 ```
-code/putnam-axiom-pipeline/
+pipeline/
 ├── analyze_putnam.py          # Dataset analyzer
 ├── probe_formulas.py          # Formula knowledge probe on Modal
 ├── probe_results.json         # Probe results (Qwen3.5-9B: 17/17 correct)
@@ -253,7 +253,7 @@ code/putnam-axiom-pipeline/
 ├── formula_sheet_prompt.txt   # Prompt for Qwen3.5-9B (generated)
 └── topic_to_formulas.json     # Topic to formulas mapping (generated)
 
-code/agentic-calculator/
+calculator/
 ├── calculator.py              # Agentic calculator with tools
 ├── modal_calc.py              # Modal integration
 └── README.md                  # Calculator documentation

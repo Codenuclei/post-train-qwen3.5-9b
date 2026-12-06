@@ -8,7 +8,7 @@ This asks specific formula questions (not "do you know X" but "what is the formu
 across all Putnam topics identified in the dataset analysis.
 
 Usage:
-    modal run code/putnam-axiom-pipeline/probe_formulas.py
+    modal run pipeline/probe_formulas.py
 """
 
 import modal

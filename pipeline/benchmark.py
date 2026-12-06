@@ -12,7 +12,7 @@ Evaluates RL post-trained models on a comprehensive suite of math benchmarks:
 - And more...
 
 Usage:
-    python code/putnam-axiom-pipeline/benchmark.py --model Qwen/Qwen3.5-2B
+    python pipeline/benchmark.py --model Qwen/Qwen3.5-2B
 """
 import json
 import os

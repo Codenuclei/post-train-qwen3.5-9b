@@ -6,7 +6,7 @@ the formulas and techniques needed for each problem. This informs the formula
 sheet generation for the agentic calculator.
 
 Usage:
-    python code/putnam-axiom-pipeline/analyze_putnam.py
+    python pipeline/analyze_putnam.py
 """
 import json
 import os
@@ -370,17 +370,17 @@ def main():
     prompt = generate_formula_sheet_prompt(analysis, topic_to_formulas)
     
     # Save analysis
-    save_analysis(analysis, 'code/putnam-axiom-pipeline/analysis.json')
+    save_analysis(analysis, 'pipeline/analysis.json')
     
     # Save prompt for Modal
-    with open('code/putnam-axiom-pipeline/formula_sheet_prompt.txt', 'w') as f:
+    with open('pipeline/formula_sheet_prompt.txt', 'w') as f:
         f.write(prompt)
-    print("Formula sheet prompt saved to code/putnam-axiom-pipeline/formula_sheet_prompt.txt")
+    print("Formula sheet prompt saved to pipeline/formula_sheet_prompt.txt")
     
     # Save topic to formulas mapping
-    with open('code/putnam-axiom-pipeline/topic_to_formulas.json', 'w') as f:
+    with open('pipeline/topic_to_formulas.json', 'w') as f:
         json.dump(topic_to_formulas, f, indent=2)
-    print("Topic to formulas mapping saved to code/putnam-axiom-pipeline/topic_to_formulas.json")
+    print("Topic to formulas mapping saved to pipeline/topic_to_formulas.json")
     
     print("\n" + "=" * 60)
     print("Analysis complete!")

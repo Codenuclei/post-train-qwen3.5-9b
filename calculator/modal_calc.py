@@ -14,10 +14,10 @@ Why this matters:
 
 Usage:
     # Quick test (one question):
-    modal run code/agentic-calculator/modal_calc.py
+    modal run calculator/modal_calc.py
 
     # Interactive chat with calculator:
-    modal run code/agentic-calculator/modal_calc.py --interactive
+    modal run calculator/modal_calc.py --interactive
 """
 import modal
 import time
@@ -36,7 +36,7 @@ image = (
         "sympy",
     )
     .pip_install("git+https://github.com/huggingface/transformers.git")
-    .add_local_file("code/agentic-calculator/calculator.py", "/root/calculator.py")
+    .add_local_file("calculator/calculator.py", "/root/calculator.py")
 )
 
 

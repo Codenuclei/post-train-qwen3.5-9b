@@ -5,7 +5,7 @@ Runs the base model with THINKING ENABLED and PARALLEL batch generation.
 Shows FULL model outputs so you can judge reasoning quality.
 
 Usage:
-    modal run code/putnam-axiom-pipeline/baseline_eval.py::main --sample-size 10
+    modal run pipeline/baseline_eval.py::main --sample-size 10
 """
 
 import modal

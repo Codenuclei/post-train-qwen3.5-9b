@@ -219,8 +219,8 @@ def math_reward(model_answer: str, ground_truth: str) -> float:
 
 ## Cross-References
 
-- Modal infrastructure lessons: `code/modal-lessons.md`
-- Agentic calculator docs: `code/agentic-calculator/README.md`
-- Pipeline docs: `code/putnam-axiom-pipeline/README.md`
-- Baseline scores: `code/putnam-axiom-pipeline/baseline_scores.md`
-- Formula probe results: `code/putnam-axiom-pipeline/probe_results.json`
+- Modal infrastructure lessons: `docs/modal-lessons.md`
+- Agentic calculator docs: `calculator/README.md`
+- Pipeline docs: `pipeline/README.md`
+- Baseline scores: `pipeline/baseline_scores.md`
+- Formula probe results: `pipeline/probe_results.json`

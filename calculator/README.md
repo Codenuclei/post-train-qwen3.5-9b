@@ -57,18 +57,18 @@ Model: "Therefore, 7^100 mod 13 = 9."
 
 ```bash
 # Run all 55 edge case tests + 4 agentic loop tests
-cd hands-on-modern-rl
-.venv/bin/python3 code/agentic-calculator/calculator.py
+cd post-training-rl
+.venv/bin/python3 calculator/calculator.py
 ```
 
 ### Modal (Cloud GPU)
 
 ```bash
 # Quick test (one question):
-modal run code/agentic-calculator/modal_calc.py
+modal run calculator/modal_calc.py
 
 # Interactive chat with calculator:
-modal run code/agentic-calculator/modal_calc.py --interactive
+modal run calculator/modal_calc.py --interactive
 ```
 
 Cost: ~$0.59/hr on T4 GPU (Qwen3.5-2B, 16GB VRAM).
@@ -76,7 +76,7 @@ Cost: ~$0.59/hr on T4 GPU (Qwen3.5-2B, 16GB VRAM).
 ### Python API
 
 ```python
-from code.agentic-calculator.calculator import AgenticCalculator, safe_eval, query_formula_sheet
+from calculator.calculator import AgenticCalculator, safe_eval, query_formula_sheet
 
 # Direct calculator use
 result = safe_eval("pow(7, 100, 13)")  # "9"

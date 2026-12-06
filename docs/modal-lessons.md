@@ -3,7 +3,7 @@
 > Derived from setting up Qwen3.5-9B chat on Modal (November 24, 2026).
 > These mistakes cost ~30 minutes of debugging and ~$2 in GPU time. Don't repeat them.
 >
-> **See also**: `code/session-lessons.md` — full session lessons covering model selection, thinking mode bugs, formula probing, agentic calculator design, baseline evaluation, and RL training (12 lessons total).
+> **See also**: `docs/session-lessons.md` — full session lessons covering model selection, thinking mode bugs, formula probing, agentic calculator design, baseline evaluation, and RL training (12 lessons total).
 
 ---
 
